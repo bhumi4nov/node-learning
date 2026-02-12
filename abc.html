@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<ul id="list">
+    
+</ul>
+
+
+<script>
+    async function abc(){
+        const data = await fetch("http://localhost:3000/api/data")
+        const res = data.json()
+        // console.log(res);
+        return res
+        
+    }
+    abc().then(function(sol){
+        document.getElementById("list").innerHTML += `<li>${sol[0].name}<li>`
+            // console.log(sol);
+            
+    }).catch(function(Er){
+        console.log(Er);
+        
+    })
+</script>
+
+</body>
+</html>
